@@ -78,6 +78,9 @@ export const MediaPlayerAudioDescriptionsMixin = superclass => class extends sup
 			pointer-events: none;
 			position: absolute;
 		}
+		d2l-button-icon[disabled-tooltip] {
+			--d2l-disabled-tooltip-mask-color: rgba(0, 0, 0, 0.69);
+		}
 	`];
 
 	constructor() {
