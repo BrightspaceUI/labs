@@ -179,26 +179,26 @@ describe('d2l-labs-media-player', () => {
 		});
 	});
 
+	const audioDescriptionsFixture = async(viewport, { pauseVideo = false } = {}) => {
+		const elem = await fixture(
+			html`
+			<d2l-labs-media-player src="./test/components/media-player/videos/1_lego.webm" media-type="video" ?audio-description-pause-video=${pauseVideo}>
+				<track src="./demo/components/media-player/static/sample-vtt-en-descriptions.vtt" kind="descriptions" srclang="en" label="English">
+				<track src="./demo/components/media-player/static/sample-vtt-fr-descriptions.vtt" kind="descriptions" srclang="fr" label="French">
+			</d2l-labs-media-player>`,
+			{ viewport }
+		);
+		// Wait for all tracks so the preference restore after loading doesn't override test state
+		await waitUntil(() => elem._audioDescriptionTracks.length === 2 && elem.shadowRoot.querySelector('#audio-description-button'));
+		await elem.updateComplete;
+		return elem;
+	};
+
 	[
 		{ name: 'desktop', viewport: { width: 1000 } },
 		{ name: 'mobile', viewport: { width: 600 } }
 	].forEach(({ name, viewport }) => {
 		describe(name, () => {
-			const audioDescriptionsFixture = async({ pauseVideo = false } = {}) => {
-				const elem = await fixture(
-					html`
-					<d2l-labs-media-player src="./test/components/media-player/videos/1_lego.webm" media-type="video" ?audio-description-pause-video=${pauseVideo}>
-						<track src="./demo/components/media-player/static/sample-vtt-en-descriptions.vtt" kind="descriptions" srclang="en" label="English">
-						<track src="./demo/components/media-player/static/sample-vtt-fr-descriptions.vtt" kind="descriptions" srclang="fr" label="French">
-					</d2l-labs-media-player>`,
-					{ viewport }
-				);
-				// Wait for all tracks so the preference restore after loading doesn't override test state
-				await waitUntil(() => elem._audioDescriptionTracks.length === 2 && elem.shadowRoot.querySelector('#audio-description-button'));
-				await elem.updateComplete;
-				return elem;
-			};
-
 			const openAudioDescriptions = async elem => {
 				const dropdownContent = elem.shadowRoot.querySelector('#audio-description-dropdown-content');
 				dropdownContent.setAttribute('opened', true);
@@ -206,18 +206,18 @@ describe('d2l-labs-media-player', () => {
 			};
 
 			it('video with audio descriptions', async() => {
-				const elem = await audioDescriptionsFixture();
+				const elem = await audioDescriptionsFixture(viewport);
 				await expect(elem).to.be.golden();
 			});
 
 			it('video with audio descriptions open', async() => {
-				const elem = await audioDescriptionsFixture();
+				const elem = await audioDescriptionsFixture(viewport);
 				await openAudioDescriptions(elem);
 				await expect(elem).to.be.golden();
 			});
 
 			it('video with extended audio descriptions open', async() => {
-				const elem = await audioDescriptionsFixture({ pauseVideo: true });
+				const elem = await audioDescriptionsFixture(viewport, { pauseVideo: true });
 				// Set directly to avoid persisting the selection to localStorage
 				elem._selectedAudioDescriptionLanguage = 'en';
 				await elem.updateComplete;
@@ -226,7 +226,7 @@ describe('d2l-labs-media-player', () => {
 			});
 
 			it('video with about extended audio descriptions dialog open', async() => {
-				const elem = await audioDescriptionsFixture({ pauseVideo: true });
+				const elem = await audioDescriptionsFixture(viewport, { pauseVideo: true });
 				elem._selectedAudioDescriptionLanguage = 'en';
 				await elem.updateComplete;
 				const dialog = elem.shadowRoot.querySelector('#audio-description-about-dialog');
@@ -235,5 +235,14 @@ describe('d2l-labs-media-player', () => {
 				await expect(document).to.be.golden();
 			});
 		});
+	});
+
+	it('desktop-video with extended audio descriptions disabled tooltip open', async() => {
+		const elem = await audioDescriptionsFixture({ width: 1000, height: 600 }, { pauseVideo: true });
+		// Set directly to avoid persisting the selection to localStorage
+		elem._selectedAudioDescriptionLanguage = 'en';
+		await elem.updateComplete;
+		await focusElem(elem.shadowRoot.querySelector('d2l-button-icon[disabled-tooltip]'));
+		await expect(elem).to.be.golden();
 	});
 });
