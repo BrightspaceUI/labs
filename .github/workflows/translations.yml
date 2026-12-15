@@ -26,4 +26,5 @@ jobs:
       - name: Run formatter
         uses: BrightspaceUI/actions/t9n-format@main
         with:
+          t9n-keys: .
           github-token: ${{ secrets.GITHUB_TOKEN }}
