@@ -8,7 +8,7 @@ import { VisibilitySwitch } from '@brightspace-ui/core/components/switch/switch-
  * @slot - Optional content that will be displayed within the "conditions" opener tooltip when the switch is on.
  * @fires d2l-switch-before-change - Dispatched before on-state is updated. Can be canceled to allow the consumer to handle switching the on-state.
  */
-class SwitchAi extends VisibilitySwitch {
+class SwitchVisibilityAI extends VisibilitySwitch {
 
 	static styles = [super.styles, css`
 		.d2l-switch-icon-off > d2l-icon-custom {
@@ -28,4 +28,4 @@ class SwitchAi extends VisibilitySwitch {
 
 }
 
-customElements.define('d2l-labs-switch-visibility-ai', SwitchAi);
+customElements.define('d2l-labs-switch-visibility-ai', SwitchVisibilityAI);
