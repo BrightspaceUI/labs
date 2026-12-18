@@ -1,61 +1,21 @@
-import '@brightspace-ui/core/components/colors/colors.js';
-import '@brightspace-ui/core/components/icons/icon.js';
 import '@brightspace-ui/core/components/icons/icon-custom.js';
-import '@brightspace-ui/core/components/tooltip/tooltip-help.js';
-import { css, html, LitElement } from 'lit';
-import { classMap } from 'lit/directives/class-map.js';
-import { LocalizeCoreElement } from '@brightspace-ui/core/helpers/localize-core-element.js';
-import { SwitchMixin } from '@brightspace-ui/core/components/switch/switch-mixin.js';
+import '@brightspace-ui/core/components/switch/switch-visibility.js';
+import { css, html } from 'lit';
+
+const VisibilitySwitch = customElements.get('d2l-switch-visibility');
 
 /**
- * A variant of the visibility switch that uses an AI icon for the "off" state.
+ * A variant of d2l-switch-visibility that uses an AI icon for the "off" state.
  * @slot - Optional content that will be displayed within the "conditions" opener tooltip when the switch is on.
  * @fires d2l-switch-before-change - Dispatched before on-state is updated. Can be canceled to allow the consumer to handle switching the on-state.
  */
-class SwitchAi extends LocalizeCoreElement(SwitchMixin(LitElement)) {
-
-	static properties = {
-		_hasConditions: { state: true }
-	};
+class SwitchAi extends VisibilitySwitch {
 
 	static styles = [super.styles, css`
 		.d2l-switch-icon-off > d2l-icon-custom {
 			color: var(--d2l-theme-icon-color-standard);
 		}
-		d2l-tooltip-help {
-			display: none;
-		}
-		d2l-tooltip-help.switch-ai-conditions-show {
-			display: inline;
-		}
 	`];
-
-	constructor() {
-		super();
-		this._hasConditions = false;
-	}
-
-	get text() {
-		if (this._text) return this._text;
-
-		if (this.on && this._hasConditions && this.textPosition === 'hidden') {
-			return `${this.localize('components.switch.visibleWithPeriod')} ${this.localize('components.switch.conditions')}`;
-		} else if (this.on && this._hasConditions) {
-			return this.localize('components.switch.visibleWithPeriod');
-		} else if (this.on) {
-			return this.localize('components.switch.visible');
-		} else {
-			return this.localize('components.switch.hidden');
-		}
-	}
-
-	set text(val) {
-		const oldVal = this._text;
-		if (oldVal !== val) {
-			this._text = val;
-			this.requestUpdate('text', oldVal);
-		}
-	}
 
 	get offIcon() {
 		return html`
@@ -66,41 +26,6 @@ class SwitchAi extends LocalizeCoreElement(SwitchMixin(LitElement)) {
 				</svg>
 			</d2l-icon-custom>
 		`;
-	}
-
-	get onIcon() {
-		return html`<d2l-icon icon="tier1:visibility-show"></d2l-icon>`;
-	}
-
-	get _labelContent() {
-		if (this._text) return super._labelContent;
-
-		const tooltipHelpClasses = {
-			'switch-ai-conditions-show': this.on && this._hasConditions,
-			'd2l-switch-text': true,
-			'vdiff-target': true
-		};
-
-		const conditions = html`
-			<d2l-tooltip-help
-				class="${classMap(tooltipHelpClasses)}"
-				inherit-font-style
-				text="${this.localize('components.switch.conditions')}"
-				@click="${this._handleTooltipClick}">
-				<slot @slotchange="${this._handleConditionsSlotChange}"></slot>
-			</d2l-tooltip-help>
-		`;
-
-		return html`${super._labelContent}${conditions}`;
-	}
-
-	_handleConditionsSlotChange(e) {
-		const nodes = e.target.assignedNodes({ flatten: true });
-		this._hasConditions = !!nodes[0]?.textContent?.trim();
-	}
-
-	_handleTooltipClick(e) {
-		e.stopPropagation();
 	}
 
 }

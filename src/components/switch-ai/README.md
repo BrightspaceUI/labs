@@ -1,6 +1,6 @@
 # AI Switch
 
-A variant of the visibility switch used for toggling the visibility of AI-powered features. It uses an AI icon for the "off" state and defaults its text to "Visible"/"Hidden".
+A variant of [`d2l-switch-visibility`](https://github.com/BrightspaceUI/core/tree/main/components/switch) used for toggling the visibility of AI-powered features. It uses an AI icon for the "off" state; all other behavior (default "Visible"/"Hidden" text, conditions tooltip, events) is inherited from `d2l-switch-visibility`.
 
 ## AI Switch [d2l-labs-switch-ai]
 

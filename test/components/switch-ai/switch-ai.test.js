@@ -1,5 +1,5 @@
 import '../../../src/components/switch-ai/switch-ai.js';
-import { clickElem, expect, fixture, html, oneEvent, runConstructor, sendKeysElem, waitUntil } from '@brightspace-ui/testing';
+import { clickElem, expect, fixture, html, oneEvent, runConstructor, sendKeysElem } from '@brightspace-ui/testing';
 
 describe('d2l-labs-switch-ai', () => {
 
@@ -7,34 +7,23 @@ describe('d2l-labs-switch-ai', () => {
 		it('should construct', () => {
 			runConstructor('d2l-labs-switch-ai');
 		});
+
+		it('should extend d2l-switch-visibility', () => {
+			const VisibilitySwitch = customElements.get('d2l-switch-visibility');
+			expect(document.createElement('d2l-labs-switch-ai')).to.be.instanceOf(VisibilitySwitch);
+		});
 	});
 
-	describe('text', () => {
-		it('should default to "Hidden" when off', async() => {
+	describe('icons', () => {
+		it('should render the custom AI off icon', async() => {
 			const elem = await fixture(html`<d2l-labs-switch-ai></d2l-labs-switch-ai>`);
-			expect(elem.text).to.equal('Hidden');
+			expect(elem.shadowRoot.querySelector('.d2l-switch-icon-off > d2l-icon-custom svg')).to.exist;
 		});
 
-		it('should default to "Visible" when on', async() => {
+		it('should render the visibility-show on icon', async() => {
 			const elem = await fixture(html`<d2l-labs-switch-ai on></d2l-labs-switch-ai>`);
-			expect(elem.text).to.equal('Visible');
-		});
-
-		it('should use custom text when provided', async() => {
-			const elem = await fixture(html`<d2l-labs-switch-ai text="AI Feedback" on></d2l-labs-switch-ai>`);
-			expect(elem.text).to.equal('AI Feedback');
-		});
-
-		it('should indicate conditions when on with slotted content', async() => {
-			const elem = await fixture(html`<d2l-labs-switch-ai on>Some conditions</d2l-labs-switch-ai>`);
-			await waitUntil(() => elem._hasConditions, 'conditions never detected');
-			expect(elem.text).to.equal('Visible.');
-		});
-
-		it('should include conditions in text when text is hidden', async() => {
-			const elem = await fixture(html`<d2l-labs-switch-ai on text-position="hidden">Some conditions</d2l-labs-switch-ai>`);
-			await waitUntil(() => elem._hasConditions, 'conditions never detected');
-			expect(elem.text).to.equal('Visible. Conditions must be met');
+			const icon = elem.shadowRoot.querySelector('.d2l-switch-icon-on > d2l-icon');
+			expect(icon.getAttribute('icon')).to.equal('tier1:visibility-show');
 		});
 	});
 
