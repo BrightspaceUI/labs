@@ -2,14 +2,14 @@
 
 A variant of [`d2l-switch-visibility`](https://github.com/BrightspaceUI/core/tree/main/components/switch) used for toggling the visibility of AI-powered features. It uses an AI icon for the "off" state; all other behavior (default "Visible"/"Hidden" text, conditions tooltip, events) is inherited from `d2l-switch-visibility`.
 
-## AI Switch [d2l-labs-switch-ai]
+## AI Switch [d2l-labs-switch-visibility-ai]
 
 <!-- docs: demo code -->
 ```html
 <script type="module">
-  import '@brightspace-ui/labs/components/switch-ai.js';
+  import '@brightspace-ui/labs/components/switch-visibility-ai.js';
 </script>
-<d2l-labs-switch-ai></d2l-labs-switch-ai>
+<d2l-labs-switch-visibility-ai></d2l-labs-switch-visibility-ai>
 ```
 
 <!-- docs: start hidden content -->
