@@ -28,4 +28,4 @@ class SwitchAi extends VisibilitySwitch {
 
 }
 
-customElements.define('d2l-labs-switch-ai', SwitchAi);
+customElements.define('d2l-labs-switch-visibility-ai', SwitchAi);
