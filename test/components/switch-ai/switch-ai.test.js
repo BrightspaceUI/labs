@@ -1,5 +1,6 @@
 import '../../../src/components/switch-ai/switch-ai.js';
 import { clickElem, expect, fixture, html, oneEvent, runConstructor, sendKeysElem } from '@brightspace-ui/testing';
+import { VisibilitySwitch } from '@brightspace-ui/core/components/switch/switch-visibility.js';
 
 describe('d2l-labs-switch-ai', () => {
 
@@ -9,7 +10,6 @@ describe('d2l-labs-switch-ai', () => {
 		});
 
 		it('should extend d2l-switch-visibility', () => {
-			const VisibilitySwitch = customElements.get('d2l-switch-visibility');
 			expect(document.createElement('d2l-labs-switch-ai')).to.be.instanceOf(VisibilitySwitch);
 		});
 	});
