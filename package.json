@@ -44,6 +44,7 @@
     "./components/ou-filter/tree-selector-node.js": "./src/components/ou-filter/tree-selector-node.js",
     "./components/ou-filter/tree-selector.js": "./src/components/ou-filter/tree-selector.js",
     "./components/pager-numeric.js": "./src/components/pagination/pager-numeric.js",
+    "./components/switch-visibility-ai.js": "./src/components/switch-ai/switch-visibility-ai.js",
     "./components/view-toggle.js": "./src/components/view-toggle/view-toggle.js",
     "./components/wizard.js": "./src/components/wizard/wizard.js",
     "./components/wizard-step.js": "./src/components/wizard/wizard-step.js",

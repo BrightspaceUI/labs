@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<link rel="stylesheet" href="/node_modules/@brightspace-ui/core/components/demo/styles.css" type="text/css">
+		<script type="module">
+			import '@brightspace-ui/core/components/demo/demo-page.js';
+			import '../../../src/components/switch-ai/switch-visibility-ai.js';
+		</script>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta charset="UTF-8">
+	</head>
+	<body unresolved>
+		<d2l-demo-page page-title="d2l-labs-switch-visibility-ai">
+
+			<h2>Switch AI (off)</h2>
+			<d2l-demo-snippet>
+				<d2l-labs-switch-visibility-ai></d2l-labs-switch-visibility-ai>
+			</d2l-demo-snippet>
+
+			<h2>Switch AI (on)</h2>
+			<d2l-demo-snippet>
+				<d2l-labs-switch-visibility-ai on></d2l-labs-switch-visibility-ai>
+			</d2l-demo-snippet>
+
+			<h2>Switch AI (text-position="start")</h2>
+			<d2l-demo-snippet>
+				<d2l-labs-switch-visibility-ai text-position="start"></d2l-labs-switch-visibility-ai>
+			</d2l-demo-snippet>
+
+			<h2>Switch AI (text-position="hidden")</h2>
+			<d2l-demo-snippet>
+				<d2l-labs-switch-visibility-ai text-position="hidden"></d2l-labs-switch-visibility-ai>
+			</d2l-demo-snippet>
+
+			<h2>Switch AI (custom text)</h2>
+			<d2l-demo-snippet>
+				<d2l-labs-switch-visibility-ai text="AI Feedback"></d2l-labs-switch-visibility-ai>
+			</d2l-demo-snippet>
+
+			<h2>Switch AI (disabled)</h2>
+			<d2l-demo-snippet>
+				<d2l-labs-switch-visibility-ai disabled></d2l-labs-switch-visibility-ai>
+				<d2l-labs-switch-visibility-ai disabled on></d2l-labs-switch-visibility-ai>
+			</d2l-demo-snippet>
+
+			<h2>Switch AI (with conditions)</h2>
+			<d2l-demo-snippet>
+				<d2l-labs-switch-visibility-ai on>This is some content</d2l-labs-switch-visibility-ai>
+			</d2l-demo-snippet>
+
+			<h2>Switch AI (with conditions, text-position="hidden")</h2>
+			<d2l-demo-snippet>
+				<d2l-labs-switch-visibility-ai on text-position="hidden">This is some content</d2l-labs-switch-visibility-ai>
+			</d2l-demo-snippet>
+
+			<h2>Switch AI (before-change confirmation)</h2>
+			<d2l-demo-snippet>
+				<d2l-labs-switch-visibility-ai id="confirm-switch"></d2l-labs-switch-visibility-ai>
+				<script>
+					(demo => {
+						const elem = demo.querySelector('#confirm-switch');
+						elem.addEventListener('d2l-switch-before-change', e => {
+							e.preventDefault();
+							if (confirm(`Turn ${elem.on ? 'off' : 'on'}?`)) e.detail.update(!elem.on);
+						});
+						elem.addEventListener('change', e => console.log('switch-ai change:', e.target.on));
+					})(document.currentScript.parentNode);
+				</script>
+			</d2l-demo-snippet>
+
+		</d2l-demo-page>
+	</body>
+</html>
